@@ -1,134 +1,321 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-        }
-
-        /* Navigation Bar */
-        nav {
-            background-color: #222;
-            color: white;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        nav h2 {
-            color: #00bcd4;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 20px;
-        }
-
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-        }
-
-        nav ul li a:hover {
-            color: #00bcd4;
-        }
-
-        /* Main Section */
-        .hero {
-            height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, #00bcd4, #2196f3);
-            color: white;
-            padding: 20px;
-        }
-
-        .hero h1 {
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
-
-        .hero button {
-            padding: 12px 25px;
-            background-color: white;
-            color: #2196f3;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .hero button:hover {
-            background-color: #222;
-            color: white;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
-            nav {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .hero h1 {
-                font-size: 30px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Campus Find — University Lost &amp; Found Portal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%231d4ed8'/><circle cx='8' cy='8' r='3.2' fill='%23ffffff'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
 </head>
-
 <body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
-    <nav>
-        <h2>MyWebsite</h2>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+    <div class="ambient-orb orb-lower"></div>
+  </div>
 
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
-    </nav>
+  <header class="navbar">
+    <div class="nav-content">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+            <circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>Campus Find</h1>
+          <span class="brand-sub">University Lost &amp; Found Board</span>
+        </div>
+      </div>
 
-    <section class="hero">
-        <h1>Welcome to My Website</h1>
-        <p>Learn, Explore and Create Something Amazing!</p>
-        <button>Get Started</button>
+      <div class="nav-right">
+        <div class="stats-bar" aria-label="Board summary">
+          <div class="stat-pill">Total: <strong id="totalCount">0</strong></div>
+          <div class="stat-pill lost-pill">Lost: <strong id="lostCount">0</strong></div>
+          <div class="stat-pill found-pill">Found: <strong id="foundCount">0</strong></div>
+        </div>
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-switch"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle dark mode"
+          title="Switch theme"
+        >
+          <span class="switch-stars" aria-hidden="true">
+            <span class="switch-star s1"></span>
+            <span class="switch-star s2"></span>
+            <span class="switch-star s3"></span>
+          </span>
+          <span class="theme-switch-thumb" aria-hidden="true">
+            <span class="theme-thumb-glass"></span>
+          </span>
+          <span class="switch-slots" aria-hidden="true">
+            <span class="switch-slot sun-slot">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </span>
+            <span class="switch-slot moon-slot">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container">
+    <section class="form-panel" id="formPanel">
+      <div class="form-panel-header">
+        <div class="form-panel-heading">
+          <h2>Report an Item</h2>
+        </div>
+        <button
+          type="button"
+          id="mobileFormToggle"
+          class="mobile-form-toggle"
+          aria-expanded="false"
+          aria-controls="itemForm"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span id="mobileFormToggleText">Post Report</span>
+        </button>
+      </div>
+      <p class="panel-subtitle">Lost something on campus or found someone&rsquo;s belongings? Post a notice below.</p>
+      <div id="alertBox" class="alert hidden" role="status" aria-live="polite">
+        <span id="alertText"></span>
+        <button type="button" id="alertUndoBtn" class="toast-undo-btn hidden">Undo</button>
+      </div>
+      <form id="itemForm">
+        <div class="form-group">
+          <label id="reportTypeLabel">Report Type</label>
+          <div class="type-selector" id="typeSelector" data-selected="Lost" role="group" aria-labelledby="reportTypeLabel">
+            <div class="type-glass-pill" aria-hidden="true"></div>
+            <button type="button" id="btnLostType" class="type-btn active-lost" aria-pressed="true">I Lost Something</button>
+            <button type="button" id="btnFoundType" class="type-btn" aria-pressed="false">I Found Something</button>
+          </div>
+          <input type="hidden" id="itemStatus" name="status" value="Lost">
+        </div>
+
+        <div class="form-group">
+          <label for="itemTitle">Item Name *</label>
+          <input type="text" id="itemTitle" name="title" placeholder="e.g., Black Lenovo Laptop Charger" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label id="itemCategoryLabel" for="itemCategoryTrigger">Category *</label>
+            <div class="glass-select" data-select-id="itemCategory" data-default-value="Electronics">
+              <input type="hidden" id="itemCategory" name="category" value="Electronics">
+              <button
+                type="button"
+                id="itemCategoryTrigger"
+                class="glass-select-trigger"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="itemCategoryListbox"
+                aria-labelledby="itemCategoryLabel itemCategoryTrigger"
+              >
+                <span class="glass-select-value">Electronics</span>
+                <svg class="glass-select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="glass-select-menu" id="itemCategoryListbox" role="listbox" tabindex="-1" aria-labelledby="itemCategoryLabel">
+                <button type="button" class="glass-select-option selected" role="option" aria-selected="true" data-value="Electronics">
+                  <span>Electronics</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="ID Cards & Wallets">
+                  <span>ID Cards &amp; Wallets</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Books & Notes">
+                  <span>Books &amp; Notes</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Keys & Accessories">
+                  <span>Keys &amp; Accessories</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Clothing & Bags">
+                  <span>Clothing &amp; Bags</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Other">
+                  <span>Other</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label id="itemLocationLabel" for="itemLocationTrigger">Campus Location *</label>
+            <div class="glass-select" data-select-id="itemLocation" data-default-value="Main Library">
+              <input type="hidden" id="itemLocation" name="location" value="Main Library">
+              <button
+                type="button"
+                id="itemLocationTrigger"
+                class="glass-select-trigger"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="itemLocationListbox"
+                aria-labelledby="itemLocationLabel itemLocationTrigger"
+              >
+                <span class="glass-select-value">Main Library</span>
+                <svg class="glass-select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="glass-select-menu" id="itemLocationListbox" role="listbox" tabindex="-1" aria-labelledby="itemLocationLabel">
+                <button type="button" class="glass-select-option selected" role="option" aria-selected="true" data-value="Main Library">
+                  <span>Main Library</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Student Activity Center (SAC)">
+                  <span>Student Activity Center (SAC)</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Main Cafeteria">
+                  <span>Main Cafeteria</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="CS / IT Computer Lab">
+                  <span>CS / IT Computer Lab</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Auditorium / Lecture Hall">
+                  <span>Auditorium / Lecture Hall</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Sports Ground">
+                  <span>Sports Ground</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Parking Area">
+                  <span>Parking Area</span>
+                  <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDate">Date Lost / Found *</label>
+          <input type="date" id="itemDate" name="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="itemDesc">Description *</label>
+          <textarea id="itemDesc" name="description" rows="3" placeholder="Color, brand, stickers, or distinguishing marks…" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName">Your Name *</label>
+            <input type="text" id="contactName" name="contactName" autocomplete="name" placeholder="e.g., Owais Riaz" required>
+          </div>
+          <div class="form-group">
+            <label for="contactInfo">Phone / Student ID / Email *</label>
+            <input type="text" id="contactInfo" name="contactInfo" spellcheck="false" placeholder="e.g., 0300-1234567" required>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Post Listing to Board</button>
+      </form>
     </section>
 
-    <footer>
-        <p>&copy; 2026 MyWebsite. All Rights Reserved.</p>
-    </footer>
+    <section class="board-panel">
+      <div class="controls-bar" id="controlsBar">
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter items by status">
+          <div class="liquid-glass-pill" id="liquidGlassPill" aria-hidden="true"></div>
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" tabindex="0" data-filter="All">All Items</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-filter="Lost">Lost</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-filter="Found">Found</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" tabindex="-1" data-filter="Claimed">Resolved / Claimed</button>
+        </div>
 
+        <div class="search-controls">
+          <input type="text" id="searchInput" name="search" aria-label="Search listings" placeholder="Search item, location, or student…">
+
+          <div class="glass-select" data-select-id="categoryFilter" data-default-value="All">
+            <input type="hidden" id="categoryFilter" name="categoryFilter" value="All">
+            <button
+              type="button"
+              id="categoryFilterTrigger"
+              class="glass-select-trigger"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="categoryFilterListbox"
+              aria-label="Filter by category"
+            >
+              <span class="glass-select-value">All Categories</span>
+              <svg class="glass-select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="glass-select-menu" id="categoryFilterListbox" role="listbox" tabindex="-1" aria-label="Filter by category">
+              <button type="button" class="glass-select-option selected" role="option" aria-selected="true" data-value="All">
+                <span>All Categories</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Electronics">
+                <span>Electronics</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="ID Cards & Wallets">
+                <span>ID Cards &amp; Wallets</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Books & Notes">
+                <span>Books &amp; Notes</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Keys & Accessories">
+                <span>Keys &amp; Accessories</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Clothing & Bags">
+                <span>Clothing &amp; Bags</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <button type="button" class="glass-select-option" role="option" aria-selected="false" data-value="Other">
+                <span>Other</span>
+                <svg class="glass-select-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="itemsGrid" class="items-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No matching items found</h3>
+        <p>Clear your active search or category filters, or post a new lost or found notice above.</p>
+        <button type="button" id="resetFiltersBtn" class="reset-filters-btn">Clear Filters</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
